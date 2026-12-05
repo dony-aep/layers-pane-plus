@@ -11,9 +11,11 @@
 > **[Leer en Español](README_ES.md) | Read in English**
 
 <p align="center">
-  <img src="docs/preview.png" alt="Layers Pane Plus panel — Edit tab" width="300">
+  <img src="docs/preview.png" alt="Layers Pane Plus panel — Layers tab" width="250">
   &nbsp;&nbsp;
-  <img src="docs/settings.png" alt="Layers Pane Plus — Settings modal" width="300">
+  <img src="docs/edit.png" alt="Layers Pane Plus panel — Edit tab" width="250">
+  &nbsp;&nbsp;
+  <img src="docs/settings.png" alt="Layers Pane Plus — Settings modal" width="250">
 </p>
 
 ## Description
