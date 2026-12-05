@@ -1,35 +1,21 @@
-import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, BookOpen, Check, Copy, Globe, Settings, X } from 'lucide-react'
+import { useId, useRef, useState } from 'react'
 import {
   Button, Dialog, DialogTrigger, Modal, ModalOverlay, Heading,
-  Tabs, TabList, Tab, TabPanel,
+  Switch,
 } from 'react-aria-components'
-import { Checkbox } from './Checkbox'
 import { useApp } from '../../context/AppContext'
 import { useSettings } from '../../hooks/useSettings'
 import styles from './SettingsModal.module.css'
-import controls from './controls.module.css'
 
 const LINK = 'donyaep.vercel.app/'
 
 function Content({ close }: { close: () => void }) {
   const { openURL } = useApp()
   const { values, set, ready } = useSettings({ autoParentLayers: 'false', matchNewLayerDuration: 'false' })
-  const [autoParent, setAutoParent] = useState(false)
-  const [matchDuration, setMatchDuration] = useState(false)
   const [copied, setCopied] = useState(false)
   const linkRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    if (!ready) return
-    setAutoParent(values.autoParentLayers === 'true')
-    setMatchDuration(values.matchNewLayerDuration === 'true')
-  }, [ready, values.autoParentLayers, values.matchNewLayerDuration])
-
-  const save = () => {
-    set('autoParentLayers', String(autoParent))
-    set('matchNewLayerDuration', String(matchDuration))
-    close()
-  }
+  const id = useId()
 
   const copy = async () => {
     let ok = false
@@ -51,52 +37,81 @@ function Content({ close }: { close: () => void }) {
   }
 
   return (
-    <Tabs>
+    <>
       <div className={styles.header}>
-        <Heading slot="title" className={styles.title}>General</Heading>
-        <Button className={styles.close} onPress={close} aria-label="Close">
-          <span className="material-symbols-outlined">close</span>
+        <Heading slot="title" className={styles.title}>Settings</Heading>
+        <Button className={styles.iconButton} onPress={close} aria-label="Close settings">
+          <X size={16} strokeWidth={1.75} aria-hidden="true" />
         </Button>
       </div>
 
-      <TabList className={styles.modalTabs} aria-label="Settings sections">
-        <Tab id="settings" className={styles.modalTab}>
-          <span className="material-symbols-outlined">settings</span>Settings
-        </Tab>
-        <Tab id="help" className={styles.modalTab}>
-          <span className="material-symbols-outlined">help</span>Help
-        </Tab>
-      </TabList>
-
-      <TabPanel id="settings" className={styles.body}>
-        <h3 className={styles.sectionTitle}>Layer Creation Options</h3>
-        <Checkbox label="Auto Parent Layers" isSelected={autoParent} onChange={setAutoParent} />
-        <Checkbox label="Match Layer Duration" isSelected={matchDuration} onChange={setMatchDuration} />
-        <p className={styles.note}>
-          Works with all layer types (Text, Shape, Null, Adjustment, Solid, Light, Camera).
-        </p>
-        <div className={styles.footer}>
-          <span className={styles.version}>v{__APP_VERSION__}</span>
-          <div className={styles.footerBtns}>
-            <Button className={styles.saveBtn} onPress={save}>Save</Button>
-            <Button className={styles.cancelBtn} onPress={close}>Cancel</Button>
+      <div className={styles.body}>
+        <section className={styles.section} aria-labelledby={`${id}-creation`}>
+          <h3 id={`${id}-creation`} className={styles.sectionTitle}>
+            When a layer is selected and you create one
+          </h3>
+          <div className={styles.sheet}>
+            <Switch className={styles.option}
+              isSelected={values.autoParentLayers === 'true'} isDisabled={!ready}
+              onChange={(selected) => set('autoParentLayers', String(selected))}
+              aria-labelledby={`${id}-parent-label`} aria-describedby={`${id}-parent-description`}>
+              <span className={styles.optionText}>
+                <span id={`${id}-parent-label`} className={styles.optionLabel}>Parent the selection to it</span>
+                <span id={`${id}-parent-description`} className={styles.description}>
+                  The new layer goes above each selected layer and becomes its parent.
+                </span>
+              </span>
+              <span className={styles.track} aria-hidden="true" />
+            </Switch>
+            <Switch className={styles.option}
+              isSelected={values.matchNewLayerDuration === 'true'} isDisabled={!ready}
+              onChange={(selected) => set('matchNewLayerDuration', String(selected))}
+              aria-labelledby={`${id}-duration-label`} aria-describedby={`${id}-duration-description`}>
+              <span className={styles.optionText}>
+                <span id={`${id}-duration-label`} className={styles.optionLabel}>Match its duration</span>
+                <span id={`${id}-duration-description`} className={styles.description}>
+                  The new layer starts and ends where the selected layer does.
+                </span>
+              </span>
+              <span className={styles.track} aria-hidden="true" />
+            </Switch>
           </div>
-        </div>
-      </TabPanel>
+          <p className={styles.note}>
+            Works with every layer type. Changes are saved as you make them.
+          </p>
+        </section>
 
-      <TabPanel id="help" className={styles.body}>
-        <h3 className={styles.sectionTitle}>Layers Pane Plus</h3>
-        <p className={styles.helpText}>
-          A toolkit to streamline your layer management workflow in After Effects.
-        </p>
-        <p className={styles.helpText}>For support and updates, visit:</p>
-        <div className={styles.linkRow}>
-          <input ref={linkRef} className={controls.input} value={LINK} readOnly aria-label="Website" />
-          <Button className={styles.miniBtn} onPress={copy}>{copied ? 'Copied' : 'Copy'}</Button>
-          <Button className={styles.miniBtn} onPress={() => openURL(`https://${LINK}`)}>Open</Button>
-        </div>
-      </TabPanel>
-    </Tabs>
+        <section className={styles.section} aria-labelledby={`${id}-help`}>
+          <h3 id={`${id}-help`} className={styles.sectionTitle}>Help</h3>
+          <div className={styles.sheet}>
+            <Button className={styles.helpLink}
+              onPress={() => openURL('https://toolsbydonyaep.vercel.app/extension/layers-pane-plus')}>
+              <BookOpen size={16} strokeWidth={1.75} aria-hidden="true" />
+              <span className={styles.helpLabel}>Documentation</span>
+              <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+            </Button>
+            <div className={styles.websiteRow}>
+              <Button className={styles.helpLink} onPress={() => openURL(`https://${LINK}`)}>
+                <Globe size={16} strokeWidth={1.75} aria-hidden="true" />
+                <span className={styles.helpLabel}>donyaep.vercel.app</span>
+                <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
+              </Button>
+              <Button className={styles.iconButton} onPress={copy} aria-label="Copy link">
+                {copied
+                  ? <Check size={14} strokeWidth={1.75} aria-hidden="true" />
+                  : <Copy size={14} strokeWidth={1.75} aria-hidden="true" />}
+              </Button>
+            </div>
+          </div>
+          <input ref={linkRef} className={styles.copyInput} value={LINK} readOnly tabIndex={-1} aria-hidden="true" />
+        </section>
+      </div>
+
+      <div className={styles.footer}>
+        <span>Layers Pane Plus {__APP_VERSION__}</span>
+        <span>Made by <strong>dony.</strong></span>
+      </div>
+    </>
   )
 }
 
@@ -104,7 +119,7 @@ export function SettingsModal() {
   return (
     <DialogTrigger>
       <Button className={styles.gear} aria-label="Open settings">
-        <span className="material-symbols-outlined">settings</span>
+        <Settings size={18} strokeWidth={1.75} aria-hidden="true" />
         <span>Settings</span>
       </Button>
       <ModalOverlay className={styles.overlay} isDismissable>

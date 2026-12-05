@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { X, MoveRight, ArrowRight } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   Button, DialogTrigger, Modal, ModalOverlay, Dialog, Heading, TooltipTrigger, Tooltip,
 } from 'react-aria-components'
@@ -70,7 +71,7 @@ function MarkersModal({ target, close }: { target: MarkerTarget; close: () => vo
         <Heading slot="title" className={styles.title}>Markers · {targetLabel}</Heading>
         <TooltipTrigger delay={400}>
           <Button className={styles.iconBtn} onPress={close} aria-label="Close markers manager">
-            <span className="material-symbols-outlined">close</span>
+            <X size={18} strokeWidth={1.75} aria-hidden="true" />
           </Button>
           <Tooltip className={styles.tooltip}>Close</Tooltip>
         </TooltipTrigger>
@@ -89,7 +90,7 @@ function MarkersModal({ target, close }: { target: MarkerTarget; close: () => vo
               onChange={(e) => setGroupFrame(e.target.value)} aria-label="Target frame for all markers" />
             <TooltipTrigger delay={400}>
               <Button className={styles.iconBtn} onPress={moveAll} aria-label="Move all markers">
-                <span className="material-symbols-outlined">moving</span>
+                <MoveRight size={18} strokeWidth={1.75} aria-hidden="true" />
               </Button>
               <Tooltip className={styles.tooltip}>Shift all markers together to start at this frame, keeping their spacing</Tooltip>
             </TooltipTrigger>
@@ -111,7 +112,7 @@ function MarkersModal({ target, close }: { target: MarkerTarget; close: () => vo
                   onChange={(e) => setFrame(i, e.target.value)} aria-label={`Frame for marker ${m.index}`} />
                 <TooltipTrigger delay={400}>
                   <Button className={styles.iconBtn} onPress={() => moveOne(m)} aria-label={`Move marker ${m.index}`}>
-                    <span className="material-symbols-outlined">arrow_forward</span>
+                    <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" />
                   </Button>
                   <Tooltip className={styles.tooltip}>Move this marker to the entered frame</Tooltip>
                 </TooltipTrigger>
@@ -124,12 +125,10 @@ function MarkersModal({ target, close }: { target: MarkerTarget; close: () => vo
   )
 }
 
-export function MarkersTool({ target }: { target: MarkerTarget }) {
+export function MarkersTool({ target, children }: { target: MarkerTarget; children: ReactNode }) {
   return (
     <DialogTrigger>
-      <Button className={styles.detectBtn}>
-        <span className="material-symbols-outlined">search</span>Detect markers
-      </Button>
+      {children}
       <ModalOverlay className={styles.overlay} isDismissable>
         <Modal className={styles.modal}>
           <Dialog className={styles.dialog}>{({ close }) => <MarkersModal target={target} close={close} />}</Dialog>

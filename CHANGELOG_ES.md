@@ -5,6 +5,27 @@ Todos los cambios notables de la extensión Layers Pane Plus serán documentados
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 y este proyecto se adhiere al [Versionado Semántico](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0] - 2026-12-05
+
+### Añadido
+- Add marker puede numerar sus marcadores o dejarlos en blanco, por separado para la composición y para la capa seleccionada. Por defecto los de composición siguen numerados y los de capa en blanco, así que nada cambia hasta que tocas **Number markers**.
+- Después de usar una herramienta, el pie dice qué hizo, como «Solid added», durante unos dos segundos. No dice nada si la herramienta falla o si cancelas su diálogo de After Effects.
+- Cada herramienta con opciones muestra su ajuste actual bajo el nombre, como «2 copies» o «Comp, numbered», para verlo sin abrir las opciones.
+- **Find markers** abre el gestor de marcadores desde su propio botón en la pestaña Edit.
+
+### Cambiado
+- Nueva distribución. Las herramientas van en una sola hoja de celdas en lugar de mosaicos dentro de una tarjeta, y los seis tipos de capa caben sin desplazarse. La pestaña Edit se agrupa en Layer, Markers y Comp, con Delete layers en su propia fila al final. A partir de 380 px de ancho caben más herramientas por fila.
+- Las capas de texto se crean desde un campo en lo alto de la pestaña Layers: escribe el texto y pulsa Enter.
+- Las opciones de una herramienta se abren con el chevron de la esquina de su celda, en un cajón que ocupa la fila de abajo. El cajón ya no crece dentro de la celda ni descuadra su fila.
+- Iconos nuevos, nítidos con la pantalla escalada al 150 % y al 200 %, y del mismo color que el texto. Las herramientas que crean algo, y Find markers, tienen iconos propios dibujados con lo que muestra After Effects; el resto usa Lucide. Precompose y New comp ya no comparten el mismo icono.
+- Nueva paleta, igual de monocroma. Textos e iconos tienen al menos un contraste de 4,5:1 con su fondo; algunas etiquetas bajaban a 1,8:1.
+- Por debajo de 240 px de ancho, como cuando el panel va acoplado en una columna estrecha, cada herramienta ocupa una fila entera y su nombre y su ajuste caben en una línea.
+- Settings es una sola página. **Parent the selection to it** y **Match its duration** son interruptores que se guardan en cuanto los cambias, así que ya no hay Save ni Cancel. Help abre la documentación y el sitio web, y copia la dirección del sitio.
+
+### Corregido
+- Add marker podía repetir un número si dos marcadores de la composición ya compartían uno. Ahora toma el primer número libre.
+- Hacer clic en una pestaña o en una herramienta ya no deja un contorno a su alrededor. El contorno aparece solo al recorrer el panel con el teclado.
+
 ## [4.1.1] - 2026-11-19
 
 ### Corregido

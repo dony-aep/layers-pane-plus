@@ -17,7 +17,6 @@ export function RadioRow({ label, value, onChange, options }: Props) {
       onChange={onChange}
       orientation="horizontal"
     >
-      <span className={styles.radioLabel}>{label}</span>
       <div className={styles.radios}>
         {options.map((o) => (
           <Radio key={o.value} value={o.value} className={styles.radio}>

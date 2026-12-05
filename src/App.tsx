@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Layers, PenLine, Check } from 'lucide-react'
 import { Tabs, TabList, Tab, TabPanel, Button } from 'react-aria-components'
 import { useApp } from './context/AppContext'
 import { LayersTab } from './components/tabs/LayersTab'
@@ -7,12 +8,12 @@ import { SettingsModal } from './components/ui/SettingsModal'
 import styles from './App.module.css'
 
 const TABS = [
-  { id: 'layers', label: 'Layers', icon: 'layers', Panel: LayersTab },
-  { id: 'edit', label: 'Edit', icon: 'edit', Panel: EditTab },
+  { id: 'layers', label: 'Layers', Icon: Layers, Panel: LayersTab },
+  { id: 'edit', label: 'Edit', Icon: PenLine, Panel: EditTab },
 ]
 
 export function App() {
-  const { setFlyoutMenu, addEventListener, removeEventListener, openURL } = useApp()
+  const { setFlyoutMenu, addEventListener, removeEventListener, openURL, status } = useApp()
 
   useEffect(() => {
     const version = `v${__APP_VERSION__}`
@@ -39,7 +40,7 @@ export function App() {
         <TabList className={styles.tabList} aria-label="Sections">
           {TABS.map((t) => (
             <Tab key={t.id} id={t.id} className={styles.tab}>
-              <span className="material-symbols-outlined">{t.icon}</span>
+              <t.Icon size={20} strokeWidth={1.75} aria-hidden="true" />
               <span>{t.label}</span>
             </Tab>
           ))}
@@ -52,12 +53,14 @@ export function App() {
       </Tabs>
 
       <footer className={styles.footer}>
-        <span className={styles.madeBy}>
+        {status ? <span className={styles.status} role="status">
+          <Check size={16} strokeWidth={1.75} aria-hidden="true" />{status}
+        </span> : <span className={styles.madeBy}>
           Made by{' '}
           <Button className={styles.link} onPress={() => openURL('https://donyaep.vercel.app/')}>
             dony.
           </Button>
-        </span>
+        </span>}
         <SettingsModal />
       </footer>
     </div>

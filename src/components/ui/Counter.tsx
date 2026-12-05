@@ -1,4 +1,5 @@
 import { NumberField, Group, Input, Button } from 'react-aria-components'
+import { Minus, Plus } from 'lucide-react'
 import styles from './controls.module.css'
 
 interface Props {
@@ -17,16 +18,16 @@ export function Counter({ label, value, onChange, min = 0, max = 100 }: Props) {
       value={value}
       minValue={min}
       maxValue={max}
-      onChange={onChange}
+      onChange={(next) => onChange(Number.isNaN(next) ? min : next)}
     >
       <span className={styles.counterLabel}>{label}</span>
       <Group className={styles.stepper}>
         <Button slot="decrement" className={styles.stepBtn}>
-          <span className="material-symbols-outlined">remove</span>
+          <Minus size={16} strokeWidth={1.75} aria-hidden="true" />
         </Button>
         <Input className={styles.stepInput} />
         <Button slot="increment" className={styles.stepBtn}>
-          <span className="material-symbols-outlined">add</span>
+          <Plus size={16} strokeWidth={1.75} aria-hidden="true" />
         </Button>
       </Group>
     </NumberField>

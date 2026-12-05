@@ -1,5 +1,7 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { installPointerEventFallback } from './pointerEventFallback'
+import { isVirtualPointerEvent } from 'react-aria/private/utils/isVirtualEvent'
+import { addWindowFocusTracking, getInteractionModality, isFocusVisible } from 'react-aria/private/interactions/useFocusVisible'
 
 // Node has EventTarget and Event but no DOM. This stub is enough to observe what the
 // fallback dispatches. Native (trusted) pointer events cannot be faked from a test.
@@ -20,7 +22,7 @@ function setup() {
   win.addEventListener('pointerup', record)
   const mouse = (type: string, props: Record<string, number>) =>
     win.dispatchEvent(Object.assign(new Event(type), props))
-  return { seen, mouse }
+  return { win, seen, mouse }
 }
 
 describe('installPointerEventFallback', () => {
@@ -34,8 +36,8 @@ describe('installPointerEventFallback', () => {
       clientX: 122,
       clientY: 186,
       button: 0,
-      width: 1,
-      height: 1,
+      width: 2,
+      height: 2,
       pressure: 0.5,
     })
   })
@@ -53,5 +55,41 @@ describe('installPointerEventFallback', () => {
     mouse('mouseup', { button: 0, buttons: 0, detail: 1 })
     mouse('mousedown', { button: 0, buttons: 1, detail: 1 })
     expect(seen.map((e) => e.type)).toEqual(['pointerdown', 'pointerup', 'pointerdown'])
+  })
+
+  it.each([0, 1])('keeps both mouse phases non-virtual with detail %i', (detail) => {
+    const { seen, mouse } = setup()
+    mouse('mousedown', { button: 0, buttons: 1, detail })
+    mouse('mouseup', { button: 0, buttons: 0, detail })
+    expect(seen).toHaveLength(2)
+    for (const event of seen) {
+      expect(isVirtualPointerEvent(event as unknown as PointerEvent)).toBe(false)
+    }
+  })
+
+  it('hides keyboard focus for fallback mouse input and restores it on Tab', () => {
+    const { win, mouse } = setup()
+    // Share one event target for window/document: no DOM or native focus is simulated.
+    // This exercises react-aria's actual modality listeners with the fallback events.
+    Object.assign(win, { defaultView: win, readyState: 'complete', HTMLElement: class { focus() {} } })
+    vi.stubGlobal('window', win)
+    vi.stubGlobal('document', win)
+    vi.stubGlobal('PointerEvent', FakePointerEvent)
+    const stopTracking = addWindowFocusTracking()
+    const tab = () => win.dispatchEvent(Object.assign(new Event('keydown'), { key: 'Tab' }))
+    try {
+      tab()
+      expect(isFocusVisible()).toBe(true)
+      mouse('mousedown', { button: 0, buttons: 1, detail: 1 })
+      mouse('mouseup', { button: 0, buttons: 0, detail: 1 })
+      expect(getInteractionModality()).toBe('pointer')
+      expect(isFocusVisible()).toBe(false)
+      tab()
+      expect(getInteractionModality()).toBe('keyboard')
+      expect(isFocusVisible()).toBe(true)
+    } finally {
+      stopTracking()
+      vi.unstubAllGlobals()
+    }
   })
 })

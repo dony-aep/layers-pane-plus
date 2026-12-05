@@ -6,16 +6,36 @@ const arg = (v: unknown): string => JSON.stringify(v)
 
 export type MarkerTarget = 'layer' | 'comp'
 
+const SUCCESS_MESSAGES: Record<string, string> = {
+  createTextLayer: 'Text layer added',
+  createSolidLayer: 'Solid added',
+  createLight: 'Light added',
+  createCamera: 'Camera added',
+  createNullObject: 'Null added',
+  createShapeLayer: 'Shape layer added',
+  createAdjustmentLayer: 'Adjustment layer added',
+  deleteLayer: 'Layers deleted',
+  duplicateLayer: 'Layers duplicated',
+  createLayerSequence: 'Sequence created',
+  splitLayersAtCurrentTime: 'Layers split',
+  precomposeSelectedLayers: 'Layers precomposed',
+  addMarker: 'Marker added',
+  removeAllMarkers: 'Markers removed',
+}
+
 /**
  * Typed wrapper around the ExtendScript host namespace.
  * UI components call these methods instead of building eval strings by hand.
  */
 export function useHost() {
-  const { evalScript } = useApp()
+  const { evalScript, reportSuccess } = useApp()
 
   return useMemo(() => {
-    const call = (name: string, ...args: unknown[]) =>
-      evalScript(`${name}(${args.map(arg).join(', ')})`)
+    const call = async (name: string, ...args: unknown[]) => {
+      const reply = await evalScript(`${name}(${args.map(arg).join(', ')})`)
+      if (reply === 'ok' && SUCCESS_MESSAGES[name]) reportSuccess(SUCCESS_MESSAGES[name])
+      return reply
+    }
 
     return {
       // Layer creation
@@ -34,7 +54,7 @@ export function useHost() {
       createLayerSequence: () => call('createLayerSequence'),
       splitLayersAtCurrentTime: () => call('splitLayersAtCurrentTime'),
       precomposeSelectedLayers: () => call('precomposeSelectedLayers'),
-      addMarker: (target: MarkerTarget) => call('addMarker', target),
+      addMarker: (target: MarkerTarget, numbered: boolean) => call('addMarker', target, numbered),
       removeAllMarkers: (target: MarkerTarget) => call('removeAllMarkers', target),
       getMarkers: (target: MarkerTarget) => call('getMarkers', target),
       moveMarker: (target: MarkerTarget, index: number, time: number, layerId: number | null = null) =>
@@ -50,5 +70,5 @@ export function useHost() {
       saveSetting: (key: string, value: string | boolean | number) =>
         call('saveSetting', key, value),
     }
-  }, [evalScript])
+  }, [evalScript, reportSuccess])
 }

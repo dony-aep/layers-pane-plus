@@ -43,9 +43,10 @@ export function installPointerEventFallback(win: Window & typeof globalThis = wi
         pointerId: 1,
         pointerType: 'mouse',
         isPrimary: true,
-        // react-aria reads a 1x1 pointerdown with zero pressure as a screen-reader click.
-        width: 1,
-        height: 1,
+        // A 1x1 mouse event with zero pressure/detail is virtual to react-aria. Use a
+        // non-virtual size for both phases, including mouseup (which has zero pressure).
+        width: 2,
+        height: 2,
         pressure: type === 'pointerdown' ? 0.5 : 0,
       }),
     )

@@ -83,11 +83,13 @@ function createTextLayer(customText) {
         }
     }
     app.endUndoGroup();
+    return "ok";
 }
 
 function createSolidLayer() {
     var comp = getActiveComp();
     if (!comp) return;
+    var layersBefore = comp.numLayers;
     app.beginUndoGroup("Create Solid Layer");
 
     var selectedLayers = comp.selectedLayers;
@@ -128,11 +130,13 @@ function createSolidLayer() {
     }
 
     app.endUndoGroup();
+    if (comp.numLayers > layersBefore) return "ok";
 }
 
 function createLight() {
     var comp = getActiveComp();
     if (!comp) return;
+    var layersBefore = comp.numLayers;
     app.beginUndoGroup("Create Light");
 
     var selectedLayers = comp.selectedLayers;
@@ -172,11 +176,13 @@ function createLight() {
     }
 
     app.endUndoGroup();
+    if (comp.numLayers > layersBefore) return "ok";
 }
 
 function createCamera() {
     var comp = getActiveComp();
     if (!comp) return;
+    var layersBefore = comp.numLayers;
     app.beginUndoGroup("Create Camera");
 
     var selectedLayers = comp.selectedLayers;
@@ -216,6 +222,7 @@ function createCamera() {
     }
 
     app.endUndoGroup();
+    if (comp.numLayers > layersBefore) return "ok";
 }
 
 function createNullObject() {
@@ -271,6 +278,7 @@ function createNullObject() {
         app.executeCommand(2767); // Native command for "New Null Object"
     }
     app.endUndoGroup();
+    return "ok";
 }
 
 function createShapeLayer() {
@@ -326,6 +334,7 @@ function createShapeLayer() {
         app.executeCommand(3736); // Native command for "New Shape Layer"
     }
     app.endUndoGroup();
+    return "ok";
 }
 
 function createAdjustmentLayer() {
@@ -360,6 +369,7 @@ function createAdjustmentLayer() {
         app.executeCommand(2279);
     }
     app.endUndoGroup();
+    return "ok";
 }
 
 function deleteLayer() {
@@ -381,6 +391,7 @@ function deleteLayer() {
             selectedLayers[i].remove();
         }
         app.endUndoGroup();
+        return "ok";
     }
 }
 
@@ -477,6 +488,7 @@ function createLayerSequence() {
     }
     
     app.endUndoGroup();
+    return "ok";
 }
 
 function splitLayersAtCurrentTime() {
@@ -544,6 +556,7 @@ function splitLayersAtCurrentTime() {
         }
     }
     app.endUndoGroup();
+    return "ok";
 }
 
 function precomposeSelectedLayers() {
@@ -554,9 +567,11 @@ function precomposeSelectedLayers() {
         alert("No layers selected. Please select at least one layer to precompose.");
         return;
     }
+    var itemsBefore = app.project.numItems;
     app.beginUndoGroup("Precompose Layers");
     app.executeCommand(2071); // Native command for "Precompose Layers"
     app.endUndoGroup();
+    if (app.project.numItems > itemsBefore) return "ok";
 }
 
 function duplicateLayer(includeEffects, includeExpressions, numberOfCopies) {
@@ -615,6 +630,7 @@ function duplicateLayer(includeEffects, includeExpressions, numberOfCopies) {
     }
 
     app.endUndoGroup();
+    return "ok";
 }
 
 function removeAllExpressions(layer) {
@@ -642,71 +658,48 @@ function createNewCompositionNative() {
     app.executeCommand(2000); // Native command for "New Composition"
 }
 
-function addMarker(target) {
+function lpNextMarkerNumber(markerProperty) {
+    var existingNumbers = [];
+    for (var i = 1; i <= markerProperty.numKeys; i++) {
+        var markerComment = markerProperty.keyValue(i).comment;
+        if (/^\d+$/.test(markerComment)) {
+            var num = parseInt(markerComment, 10);
+            if (num > 0) existingNumbers.push(num);
+        }
+    }
+    existingNumbers.sort(function(a, b) { return a - b; });
+
+    var markerNumber = 1;
+    for (var j = 0; j < existingNumbers.length; j++) {
+        if (existingNumbers[j] === markerNumber) markerNumber++;
+        else if (existingNumbers[j] > markerNumber) break;
+    }
+    return markerNumber;
+}
+
+function addMarker(target, numbered) {
     var comp = getActiveComp();
     if (!comp) return;
+    if (typeof numbered !== "boolean") numbered = target === "comp";
     
     app.beginUndoGroup("Add Marker");
     
     var currentTime = comp.time;
     
     if (target === "comp") {
-        // Add numbered marker to composition with gap detection
         var markerProperty = comp.markerProperty;
-        var numMarkers = markerProperty.numKeys;
-        
-        // Collect all existing marker numbers
-        var existingNumbers = [];
-        for (var i = 1; i <= numMarkers; i++) {
-            var markerValue = markerProperty.keyValue(i);
-            var markerComment = markerValue.comment;
-            
-            // Only parse if the comment contains ONLY numbers (no additional text)
-            // This regex checks if the entire string is a positive number
-            if (/^\d+$/.test(markerComment)) {
-                var num = parseInt(markerComment);
-                if (num > 0) {
-                    existingNumbers.push(num);
-                }
-            }
-        }
-        
-        // Sort the numbers to find gaps
-        existingNumbers.sort(function(a, b) { return a - b; });
-        
-        var markerNumber = 1;
-        
-        if (existingNumbers.length > 0) {
-            // Find the first missing number in the sequence
-            var foundGap = false;
-            for (var i = 0; i < existingNumbers.length; i++) {
-                var expectedNumber = i + 1;
-                if (existingNumbers[i] !== expectedNumber) {
-                    // Found a gap! Use this number
-                    markerNumber = expectedNumber;
-                    foundGap = true;
-                    break;
-                }
-            }
-            
-            // If no gap found, use the next number after the highest
-            if (!foundGap) {
-                markerNumber = existingNumbers[existingNumbers.length - 1] + 1;
-            }
-        }
-        
-        var newMarker = new MarkerValue(markerNumber.toString());
+        var newMarker = new MarkerValue(numbered ? lpNextMarkerNumber(markerProperty).toString() : "");
         markerProperty.setValueAtTime(currentTime, newMarker);
     } else {
-        // Add marker to selected layers (without numbering)
         // Layer target = the single selected layer (consistent with detect/move) (#5).
         var t = resolveMarkerTarget("layer", comp);
         if (t.error === "no-layer") { alert("No layer selected. Select one layer to add a marker."); app.endUndoGroup(); return; }
         if (t.error === "multi-layer") { alert("Multiple layers selected. Select only one layer to add a marker."); app.endUndoGroup(); return; }
-        if (t.prop) t.prop.setValueAtTime(currentTime, new MarkerValue(""));
+        if (t.prop) t.prop.setValueAtTime(currentTime, new MarkerValue(numbered ? lpNextMarkerNumber(t.prop).toString() : ""));
     }
     
     app.endUndoGroup();
+    return "ok";
 }
 
 function removeAllMarkers(target) {
@@ -748,6 +741,7 @@ function removeAllMarkers(target) {
     }
     
     app.endUndoGroup();
+    return "ok";
 }
 
 function openCompSettings() {

@@ -1,6 +1,6 @@
 {
   "name": "layers-pane-plus-extension",
-  "version": "4.1.1",
+  "version": "4.2.0",
   "description": "Layers Pane Plus - modular toolkit for Adobe After Effects",
   "private": true,
   "type": "module",
@@ -14,6 +14,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "lucide-react": "^1.88.0",
     "react": "^19.2.6",
     "react-aria-components": "^1.18.0",
     "react-dom": "^19.2.6"

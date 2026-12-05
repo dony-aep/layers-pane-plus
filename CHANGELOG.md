@@ -5,6 +5,27 @@ All notable changes to Layers Pane Plus extension will be documented in this fil
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0] - 2026-12-05
+
+### Added
+- Add marker can number its markers or leave them blank, chosen separately for the composition and for the selected layer. Composition markers stay numbered and layer markers stay blank by default, so nothing changes until you change **Number markers**.
+- After a tool runs, the footer says what it did, such as "Solid added", for about two seconds. It says nothing when the tool fails or when you cancel its After Effects dialog.
+- Each tool with options shows its current setting under its name, such as "2 copies" or "Comp, numbered", so you can see it without opening the options.
+- **Find markers** opens the markers manager from its own button in the Edit tab.
+
+### Changed
+- New layout. The tools sit on one sheet of cells instead of tiles inside a card, so the six layer types fit without scrolling. The Edit tab is grouped into Layer, Markers and Comp, with Delete layers on its own row at the end. From 380 px wide, more tools fit on each row.
+- Text layers are created from a field at the top of the Layers tab: type the text and press Enter.
+- A tool's options open from the chevron in the corner of its cell, in a drawer that spans the row below it. The drawer no longer grows inside the cell and pushes its row out of line.
+- New icons that stay sharp at 150 % and 200 % display scaling and take the colour of the text. The tools that create something, and Find markers, have their own icons drawn from what After Effects shows; the rest use Lucide. Precompose and New comp no longer share the same icon.
+- New palette, still monochrome. Text and icons have at least 4.5:1 contrast against their background; some labels were as low as 1.8:1.
+- Below 240 px wide, as when the panel is docked in a narrow column, each tool takes a full-width row, so names and settings stay on one line.
+- Settings is a single page. **Parent the selection to it** and **Match its duration** are switches that save as soon as you flip them, so Save and Cancel are gone. Help opens the documentation and the website, and copies the website address.
+
+### Fixed
+- Add marker could repeat a number when two composition markers already shared one. It now takes the first free number.
+- Clicking a tab or a tool no longer leaves an outline around it. The outline appears only when you move through the panel with the keyboard.
+
 ## [4.1.1] - 2026-11-19
 
 ### Fixed

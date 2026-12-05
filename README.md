@@ -2,7 +2,7 @@
 
 [![English](https://img.shields.io/badge/Language-English-blue.svg)](README.md)
 [![Español](https://img.shields.io/badge/Idioma-Español-red.svg)](README_ES.md)
-[![Version](https://img.shields.io/badge/version-4.1.1-white.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-4.2.0-white.svg)](CHANGELOG.md)
 [![After Effects](https://img.shields.io/badge/After%20Effects-2022%2B-9999ff.svg)](#compatibility)
 [![CEP](https://img.shields.io/badge/CEP-11-555.svg)](#compatibility)
 [![Stack](https://img.shields.io/badge/React%2019%20·%20TypeScript%20·%20Vite-1e1e1e.svg)](#tech-stack)
@@ -11,7 +11,7 @@
 > **[Leer en Español](README_ES.md) | Read in English**
 
 <p align="center">
-  <img src="docs/preview.png" alt="Layers Pane Plus panel — Layers tab" width="300">
+  <img src="docs/preview.png" alt="Layers Pane Plus panel — Edit tab" width="300">
   &nbsp;&nbsp;
   <img src="docs/settings.png" alt="Layers Pane Plus — Settings modal" width="300">
 </p>
@@ -20,10 +20,15 @@
 Layers Pane Plus is an advanced extension for Adobe After Effects that provides extended functionality for layer creation and management. Previously distributed as a single script, Layers Pane Plus has evolved into a comprehensive CEP extension that offers a more robust, modern, and integrated After Effects experience.
 
 ## Current Version
-**v4.1.1** - Text and icons display correctly when the panel is installed for all users. See [CHANGELOG.md](CHANGELOG.md).
+**v4.2.0** - New layout, icons and palette, and a choice to number markers. See [CHANGELOG.md](CHANGELOG.md).
 
-## What's New in v4.1.1
-- Installed for all users, in `C:\Program Files (x86)\Common Files\Adobe\CEP\extensions`, the panel showed each icon as its name, such as `layers`, and the text in the system font. It now loads its fonts from that folder too.
+## What's New in v4.2.0
+- The tools sit on one sheet of cells, and the Edit tab is grouped into Layer, Markers and Comp. The six layer types fit without scrolling.
+- To create a text layer, type in the field at the top of the Layers tab and press Enter.
+- The chevron in the corner of a tool opens its options, and the tool shows its current setting under its name.
+- After each tool, the footer says what it did. It stays quiet when the tool fails or you cancel its dialog.
+- Add marker can number markers or not, separately for the composition and for a layer.
+- New icons and a monochrome palette with at least 4.5:1 contrast.
 
 ## Installation
 
@@ -73,8 +78,8 @@ After `npm run deploy`, restart After Effects to load the updated panel.
 ## Tech Stack
 - **React 19** + **TypeScript** UI, bundled with **Vite** (`build.target: chrome88`).
 - **react-aria-components** for accessible, keyboard-navigable controls.
-- **CSS Modules** + design tokens (no Tailwind), monochrome "Studio Console" theme.
-- Fonts/icons bundled locally (Google Sans + Material Symbols subset) — offline-safe, no CDN.
+- **CSS Modules** + design tokens (no Tailwind), monochrome theme.
+- Google Sans and the icons ([Lucide](https://lucide.dev) plus the panel's own SVG icons) bundled locally — offline-safe, no CDN.
 - **ExtendScript** host logic (`public/jsx/scripts.jsx`) bridged to the UI via `CSInterface.evalScript`.
 
 ## Compatibility
@@ -92,7 +97,7 @@ After `npm run deploy`, restart After Effects to load the updated panel.
 - Splitting of layers at the current time indicator with directional trim options
 - Precomposing selected layers using the native After Effects dialog
 - Creation of new compositions through the native After Effects dialog
-- **Markers tool:** add markers to the composition (auto-numbered, gap-aware) or the selected layer, remove all markers, and **detect & reposition** existing markers — individually or as a group — in frames with a timecode display
+- **Markers tool:** add markers to the composition or the selected layer, numbered or not (numbering reuses gaps), remove all markers, and **detect & reposition** existing markers — individually or as a group — in frames with a timecode display
 - Auto Parent Layers (Compatible with all layer types)
 - Match Layer Duration (Compatible with all layer types)
 - Settings panel for customizing extension behavior
@@ -101,17 +106,18 @@ After `npm run deploy`, restart After Effects to load the updated panel.
 - Responsive and resizable UI
 
 ## Settings Options
-- Auto Parent Layers: Automatically parent selected layers to new layers
-- Match Layer Duration: New layers match the duration of selected layers
+- Parent the selection to it: The new layer goes above each selected layer and becomes its parent
+- Match its duration: The new layer starts and ends where the selected layer does
 - Auto Delete Split Parts: Option to automatically delete split parts
 - Trim Direction: Choose whether to keep the left or right side when splitting with auto delete enabled
 - Show Delete Confirmation: Toggle confirmation dialog for layer deletion
 - Reverse Sequence Order: Create layer sequences in reverse selection order
+- Number Markers: Number new markers, set separately for the composition and for layers
 
 ## Usage
 1. Open Adobe After Effects
 2. Go to **Window > Extensions > Layers Pane Plus**
-3. Use the buttons to create different types of layers or perform actions
+3. Use the buttons to create different types of layers or perform actions. To create a text layer, type in the field at the top of the Layers tab and press Enter. The chevron in the corner of a button opens its options
 4. Access the Settings panel to customize script behavior
 5. For layer sequencing:
    - Select layers in the desired order
@@ -126,7 +132,7 @@ After `npm run deploy`, restart After Effects to load the updated panel.
    - Position the time indicator
    - Select specific layers or leave unselected for all layers
    - Click the split button
-   - When "Auto Delete Split" is enabled, use the "Trim Direction" radio buttons to choose whether to keep the left or right side of the split
+   - When "Auto Delete Split" is enabled, use the "Trim Left" and "Trim Right" buttons to choose whether to keep the left or right side of the split
 8. For precomposing:
    - Select layers to precompose
    - Click the precompose button
@@ -135,10 +141,11 @@ After `npm run deploy`, restart After Effects to load the updated panel.
    - Select only ONE layer (extension will warn if multiple layers are selected)
    - Click Layer Settings button
 10. For Markers:
-   - Choose the target (Comp or Layer) with the radio buttons
-   - Click **Markers** to add a marker at the current time (comp markers are auto-numbered, reusing gaps; layer markers require a single selected layer)
-   - Use **Remove all** to clear markers from the target
-   - Open **Detect markers** to list existing markers and move them by frame — one at a time or all together while keeping their spacing
+   - Open the options of **Add marker** with its chevron and choose the target (Comp or Layer)
+   - Tick **Number markers** to number the new markers of that target (numbering reuses gaps)
+   - Click **Add marker** to add a marker at the current time (layer markers require a single selected layer)
+   - Use **Remove all markers** to clear markers from the target
+   - Click **Find markers** to list existing markers and move them by frame — one at a time or all together while keeping their spacing
 
 ## Version History
 
