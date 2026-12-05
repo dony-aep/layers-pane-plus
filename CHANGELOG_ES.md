@@ -8,6 +8,7 @@ y este proyecto se adhiere al [Versionado Semántico](https://semver.org/spec/v2
 ## [4.2.0] - 2026-12-05
 
 ### Añadido
+- Settings consulta las releases de GitHub y muestra un punto en su icono cuando hay una versión nueva. Incluye versión instalada, estado de la consulta, reintento y enlace a la release; las herramientas siguen funcionando sin conexión.
 - Add marker puede numerar sus marcadores o dejarlos en blanco, por separado para la composición y para la capa seleccionada. Por defecto los de composición siguen numerados y los de capa en blanco, así que nada cambia hasta que tocas **Number markers**.
 - Después de usar una herramienta, el pie dice qué hizo, como «Solid added», durante unos dos segundos. No dice nada si la herramienta falla o si cancelas su diálogo de After Effects.
 - Cada herramienta con opciones muestra su ajuste actual bajo el nombre, como «2 copies» o «Comp, numbered», para verlo sin abrir las opciones.

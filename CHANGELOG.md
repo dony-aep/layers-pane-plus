@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [4.2.0] - 2026-12-05
 
 ### Added
+- Settings checks GitHub Releases for updates, with a dot on the settings icon when a newer version is available. Shows the installed version, check status, retry and a link to the release; tools keep working offline.
 - Add marker can number its markers or leave them blank, chosen separately for the composition and for the selected layer. Composition markers stay numbered and layer markers stay blank by default, so nothing changes until you change **Number markers**.
 - After a tool runs, the footer says what it did, such as "Solid added", for about two seconds. It says nothing when the tool fails or when you cancel its After Effects dialog.
 - Each tool with options shows its current setting under its name, such as "2 copies" or "Comp, numbered", so you can see it without opening the options.

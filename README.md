@@ -31,6 +31,7 @@ Layers Pane Plus is an advanced extension for Adobe After Effects that provides 
 - After each tool, the footer says what it did. It stays quiet when the tool fails or you cancel its dialog.
 - Add marker can number markers or not, separately for the composition and for a layer.
 - New icons and a monochrome palette with at least 4.5:1 contrast.
+- Settings checks GitHub Releases once when the panel opens. A dot on its icon announces a newer version; open **Updates** to view the release or retry a failed check. Download and installation are manual, and tools work offline.
 
 ## Installation
 

@@ -6,11 +6,13 @@ import {
 } from 'react-aria-components'
 import { useApp } from '../../context/AppContext'
 import { useSettings } from '../../hooks/useSettings'
+import type { UpdateInfo } from '../../hooks/useUpdateChecker'
+import { UpdatesSection } from './UpdatesSection'
 import styles from './SettingsModal.module.css'
 
 const LINK = 'donyaep.vercel.app/'
 
-function Content({ close }: { close: () => void }) {
+function Content({ close, update }: { close: () => void; update: UpdateInfo }) {
   const { openURL } = useApp()
   const { values, set, ready } = useSettings({ autoParentLayers: 'false', matchNewLayerDuration: 'false' })
   const [copied, setCopied] = useState(false)
@@ -81,6 +83,11 @@ function Content({ close }: { close: () => void }) {
           </p>
         </section>
 
+        <section className={styles.section} aria-labelledby={`${id}-updates`}>
+          <h3 id={`${id}-updates`} className={styles.sectionTitle}>Updates</h3>
+          <UpdatesSection update={update} />
+        </section>
+
         <section className={styles.section} aria-labelledby={`${id}-help`}>
           <h3 id={`${id}-help`} className={styles.sectionTitle}>Help</h3>
           <div className={styles.sheet}>
@@ -115,16 +122,19 @@ function Content({ close }: { close: () => void }) {
   )
 }
 
-export function SettingsModal() {
+export function SettingsModal({ update }: { update: UpdateInfo }) {
   return (
     <DialogTrigger>
-      <Button className={styles.gear} aria-label="Open settings">
-        <Settings size={18} strokeWidth={1.75} aria-hidden="true" />
+      <Button className={styles.gear} aria-label={`Open settings${update.status === 'available' ? ', update available' : ''}`}>
+        <span className={styles.gearIcon}>
+          <Settings size={18} strokeWidth={1.75} aria-hidden="true" />
+          {update.status === 'available' && <span className={styles.updateDot} aria-hidden="true" />}
+        </span>
         <span>Settings</span>
       </Button>
       <ModalOverlay className={styles.overlay} isDismissable>
         <Modal className={styles.modal}>
-          <Dialog className={styles.dialog}>{({ close }) => <Content close={close} />}</Dialog>
+          <Dialog className={styles.dialog}>{({ close }) => <Content close={close} update={update} />}</Dialog>
         </Modal>
       </ModalOverlay>
     </DialogTrigger>

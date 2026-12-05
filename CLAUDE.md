@@ -18,7 +18,7 @@ Layers Pane Plus: a CEP panel for After Effects. React UI in `src/`, ExtendScrip
 - `build.target` only lowers syntax: do not use DOM or JS APIs newer than Chromium 88, or scripting APIs newer than After Effects 22.0.
 - CEP rejects `navigator.clipboard.writeText`; fall back to `document.execCommand('copy')`.
 - The extension ID `com.donyaep.LayersPanePlus` must match everywhere it appears (manifest, `.debug`, scripts, `vite.config.ts`).
-- UI uses `react-aria-components` and CSS Modules. No Tailwind. Fonts and icons are bundled; the panel makes no network requests.
+- UI uses `react-aria-components` and CSS Modules. No Tailwind. Fonts and icons are bundled. The only network request is the public GitHub latest-release check, once per panel session and on manual retry. Tools work offline.
 
 ## Workflow
 

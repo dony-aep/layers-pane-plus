@@ -1,0 +1,17 @@
+.updates { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--sheet); }
+.state { display: flex; align-items: flex-start; gap: 9px; color: var(--ink-hi); }
+.state > svg { margin-top: 1px; }
+.text { min-width: 0; }
+.title { font-size: 12px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.detail, .message { font-size: 11px; line-height: 1.4; color: var(--ink-lo); }
+.detail { margin-top: 2px; }
+.download { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; padding: 6px 10px; border: 1px solid var(--fill); border-radius: 6px; background: var(--fill); color: var(--ground); font-size: 12px; font-weight: 600; }
+.download[data-hovered] { background: var(--label); border-color: var(--label); }
+.retry { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; min-height: 24px; padding: 2px 0; border: 0; background: transparent; color: var(--label); font-size: 11px; font-weight: 500; }
+.retry[data-hovered] { color: var(--ink-hi); text-decoration: underline; text-underline-offset: 3px; }
+.retry[data-disabled] { color: var(--ink-lo); cursor: default; }
+.download[data-focus-visible], .retry[data-focus-visible] { outline: 2px solid var(--ink-hi); outline-offset: 3px; }
+.download:focus:not([data-focus-visible]), .retry:focus:not([data-focus-visible]) { outline: none; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }

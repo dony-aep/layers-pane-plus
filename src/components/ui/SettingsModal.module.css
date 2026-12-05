@@ -1,5 +1,7 @@
 .gear { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; height: 28px; padding: 0 8px; background: transparent; border: 0; border-radius: 6px; color: var(--ink-lo); font-size: 12px; font-weight: 500; }
 .gear[data-hovered] { background: var(--sheet); color: var(--ink-hi); }
+.gearIcon { position: relative; display: flex; }
+.updateDot { position: absolute; top: -2px; right: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-hi); box-shadow: 0 0 0 2px var(--ground); }
 .overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(0,0,0,.72); }
 .overlay[data-entering] { animation: fadeIn var(--duration) var(--ease); }
 .overlay[data-exiting] { animation: fadeIn var(--duration) var(--ease) reverse; }

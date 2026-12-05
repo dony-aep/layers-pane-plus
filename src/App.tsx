@@ -5,6 +5,7 @@ import { useApp } from './context/AppContext'
 import { LayersTab } from './components/tabs/LayersTab'
 import { EditTab } from './components/tabs/EditTab'
 import { SettingsModal } from './components/ui/SettingsModal'
+import { useUpdateChecker } from './hooks/useUpdateChecker'
 import styles from './App.module.css'
 
 const TABS = [
@@ -14,6 +15,7 @@ const TABS = [
 
 export function App() {
   const { setFlyoutMenu, addEventListener, removeEventListener, openURL, status } = useApp()
+  const update = useUpdateChecker(__APP_VERSION__)
 
   useEffect(() => {
     const version = `v${__APP_VERSION__}`
@@ -61,7 +63,7 @@ export function App() {
             dony.
           </Button>
         </span>}
-        <SettingsModal />
+        <SettingsModal update={update} />
       </footer>
     </div>
   )
