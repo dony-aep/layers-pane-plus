@@ -15,7 +15,7 @@
   &nbsp;&nbsp;
   <img src="docs/edit.png" alt="Layers Pane Plus panel — Edit tab" width="250">
   &nbsp;&nbsp;
-  <img src="docs/settings.png" alt="Layers Pane Plus — Settings modal" width="250">
+  <img src="docs/settings.png" alt="Layers Pane Plus — Settings with Updates status" width="250">
 </p>
 
 ## Description

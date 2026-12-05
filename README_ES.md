@@ -15,7 +15,7 @@
   &nbsp;&nbsp;
   <img src="docs/edit.png" alt="Panel de Layers Pane Plus — pestaña Edit" width="250">
   &nbsp;&nbsp;
-  <img src="docs/settings.png" alt="Layers Pane Plus — modal de Ajustes" width="250">
+  <img src="docs/settings.png" alt="Layers Pane Plus — ajustes con el estado de actualizaciones en Updates" width="250">
 </p>
 
 ## Descripción
